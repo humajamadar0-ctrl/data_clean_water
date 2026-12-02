@@ -21,8 +21,8 @@ st.write(
 @st.cache_resource
 def load_model():
         model_path = Path(__file__).resolve().parent / "water_quality_model.joblib"
-    return joblib.load(model_path)
-
+        return joblib.load(model_path)
+modle = load_model()
 
 bundle = load_model()
 model = bundle["model"]
