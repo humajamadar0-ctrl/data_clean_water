@@ -9,7 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from pathlib import path 
+from pathlib import Path 
 st.set_page_config(page_title="Lake Water Quality Checker", page_icon="💧")
 st.title("💧 Lake Water Quality Checker")
 st.write(
