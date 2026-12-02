@@ -40,7 +40,8 @@ quality categories.
 
 ## Team Members
 
-ANURADHA MHETRE 
+ANURADHA MHETRE And 
+
 PRIYA BHOSALE
 
 ## Project Status
