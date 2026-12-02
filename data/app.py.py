@@ -9,7 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-
+from pathlib import path 
 st.set_page_config(page_title="Lake Water Quality Checker", page_icon="💧")
 st.title("💧 Lake Water Quality Checker")
 st.write(
@@ -20,7 +20,8 @@ st.write(
 
 @st.cache_resource
 def load_model():
-    return joblib.load("water_quality_model.joblib")
+        model_path = Path(__file__).resolve().parent / "water_quality_model.joblib"
+    return joblib.load(model_path)
 
 
 bundle = load_model()
