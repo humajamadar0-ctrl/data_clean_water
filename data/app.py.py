@@ -1,22 +1,30 @@
-"""
-Lake Water Quality Checker  -  a small web app for the project.
 
-How to run (in a terminal, in the folder that has this file AND water_quality_model.joblib):
-    pip install streamlit scikit-learn joblib
-    streamlit run app.py
-"""
 import joblib
 import numpy as np
 import pandas as pd
-import streamlit as st
 from pathlib import Path 
-st.set_page_config(page_title="Lake Water Quality Checker", page_icon="💧")
-st.title("💧 Lake Water Quality Checker")
-st.write(
-    "Enter a few measurements and the model predicts whether the water is **POOR for aquatic life** "
-    "(Dissolved Oxygen below 4 mg/L). Trained on CPCB lake and pond data from Andhra Pradesh, 2018-2020."
-)
+import streamlit as st
 
+st.set_page_config(page_title="Clean Water Data", page_icon="💧", layout="wide")
+
+st.markdown("""
+<style>
+.stApp { background: linear-gradient(180deg, #F0F9FF 0%, #E0F7FA 100%); }
+h1, h2, h3 { color: #0369A1; }
+[data-testid="stMetric"] {
+    background: white; padding: 16px; border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(8,145,178,.15);
+}
+.stButton > button {
+    background: linear-gradient(90deg, #0891B2, #06B6D4);
+    color: white; border: none; border-radius: 10px; padding: .5rem 1.4rem;
+}
+.stButton > button:hover { transform: translateY(-1px); }
+</style>
+""", unsafe_allow_html=True)
+
+st.title("💧 Clean Water Data Dashboard")
+st.caption("Explore water quality across regions")
 
 @st.cache_resource
 def load_model():
